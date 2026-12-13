@@ -1,0 +1,161 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Vise TV",
+        "description": "Adresse des Fernsehers (steht in Vise TV unter Einstellungen › Netzwerk). Meist findet Home Assistant ihn von selbst.",
+        "data": {
+          "host": "Adresse",
+          "port": "Port"
+        }
+      },
+      "confirm": {
+        "title": "{name}",
+        "description": "{name} wurde im Netz gefunden. Jetzt koppeln? Der Fernseher zeigt danach einen Code."
+      },
+      "pair": {
+        "title": "Code vom Fernseher",
+        "description": "Gib den vierstelligen Code ein, den {name} gerade groß anzeigt (2 Minuten gültig).",
+        "data": {
+          "code": "Code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Fernseher nicht erreichbar. Läuft Vise TV 0.4 oder neuer und ist Home Assistant dort erlaubt (Einstellungen › System)?",
+      "invalid_code": "Falscher Code. Nach drei Fehlversuchen ist die Kopplung 5 Minuten gesperrt.",
+      "expired": "Der Code war abgelaufen – der Fernseher zeigt jetzt einen neuen."
+    },
+    "abort": {
+      "already_configured": "Dieser Fernseher ist schon eingerichtet.",
+      "cannot_connect": "Fernseher nicht erreichbar.",
+      "locked": "Zu viele falsche Codes – bitte 5 Minuten warten.",
+      "reauth_successful": "Neu gekoppelt."
+    }
+  },
+  "entity": {
+    "remote": {
+      "fernbedienung": {
+        "name": "Fernbedienung"
+      }
+    },
+    "select": {
+      "profil": {
+        "name": "Profil"
+      }
+    },
+    "switch": {
+      "bildschirm": {
+        "name": "Bildschirm"
+      }
+    },
+    "update": {
+      "system": {
+        "name": "Vise TV"
+      }
+    },
+    "button": {
+      "neustart_oberflaeche": {
+        "name": "Oberfläche neu starten"
+      },
+      "neustart_geraet": {
+        "name": "Gerät neu starten"
+      },
+      "update_pruefen": {
+        "name": "Nach Updates suchen"
+      }
+    },
+    "sensor": {
+      "temperatur": {
+        "name": "Temperatur"
+      }
+    },
+    "binary_sensor": {
+      "signage": {
+        "name": "Signage aktiv"
+      },
+      "verbunden": {
+        "name": "Verbunden"
+      }
+    }
+  },
+  "services": {
+    "taste": {
+      "name": "Taste drücken",
+      "description": "Wie ein Druck auf der Fernbedienung: ok, back, home, menu, up, down, left, right, play, pause, stop, rewind, forward, next, youtube, jellyfin, settings – oder eine Taste der Zeichnung (red, green, n1 …), dann gilt ihre Belegung am Fernseher.",
+      "fields": {
+        "taste": {
+          "name": "Taste",
+          "description": "Name der Taste"
+        }
+      }
+    },
+    "seite": {
+      "name": "Seite öffnen",
+      "description": "Seite der Oberfläche öffnen.",
+      "fields": {
+        "seite": {
+          "name": "Seite",
+          "description": "home, jellyfin, youtube, files, apps, settings"
+        }
+      }
+    },
+    "hinweis": {
+      "name": "Hinweis zeigen",
+      "description": "Kurzer Text über dem Bild, z. B. für Klingel oder Waschmaschine.",
+      "fields": {
+        "text": {
+          "name": "Text",
+          "description": "Was angezeigt wird"
+        }
+      }
+    },
+    "claude_fragen": {
+      "name": "Claude fragen",
+      "description": "Frage stellen; die Antwort erscheint am Fernseher.",
+      "fields": {
+        "frage": {
+          "name": "Frage",
+          "description": "Was Claude beantworten soll"
+        }
+      }
+    },
+    "jellyfin_abspielen": {
+      "name": "Jellyfin abspielen",
+      "description": "Film oder Folge suchen und abspielen (setzt an der letzten Stelle fort).",
+      "fields": {
+        "suche": {
+          "name": "Suche",
+          "description": "Titel"
+        },
+        "item_id": {
+          "name": "Item-ID",
+          "description": "Statt Suche: Jellyfin-ID"
+        },
+        "von_vorn": {
+          "name": "Von vorn",
+          "description": "Nicht fortsetzen"
+        }
+      }
+    },
+    "youtube_abspielen": {
+      "name": "YouTube abspielen",
+      "description": "Video suchen oder Adresse abspielen.",
+      "fields": {
+        "suche": {
+          "name": "Suche",
+          "description": "Suchbegriff"
+        },
+        "url": {
+          "name": "Adresse",
+          "description": "https://www.youtube.com/watch?v=…"
+        }
+      }
+    },
+    "weiterschauen": {
+      "name": "Weiterschauen",
+      "description": "Das zuletzt Gesehene fortsetzen."
+    }
+  }
+}

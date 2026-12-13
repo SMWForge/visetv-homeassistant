@@ -1,0 +1,31 @@
+taste:
+  target: { entity: { integration: visetv, domain: media_player } }
+  fields:
+    taste: { required: true, example: ok, selector: { text: {} } }
+seite:
+  target: { entity: { integration: visetv, domain: media_player } }
+  fields:
+    seite:
+      required: true
+      selector: { select: { options: [home, jellyfin, youtube, files, apps, settings] } }
+hinweis:
+  target: { entity: { integration: visetv, domain: media_player } }
+  fields:
+    text: { required: true, example: Es hat geklingelt, selector: { text: {} } }
+claude_fragen:
+  target: { entity: { integration: visetv, domain: media_player } }
+  fields:
+    frage: { required: true, example: Was läuft heute Abend?, selector: { text: {} } }
+jellyfin_abspielen:
+  target: { entity: { integration: visetv, domain: media_player } }
+  fields:
+    suche: { example: Tatort, selector: { text: {} } }
+    item_id: { selector: { text: {} } }
+    von_vorn: { default: false, selector: { boolean: {} } }
+youtube_abspielen:
+  target: { entity: { integration: visetv, domain: media_player } }
+  fields:
+    suche: { example: Tagesschau in 100 Sekunden, selector: { text: {} } }
+    url: { selector: { text: {} } }
+weiterschauen:
+  target: { entity: { integration: visetv, domain: media_player } }

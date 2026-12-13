@@ -1,0 +1,161 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Vise TV",
+        "description": "Address of the TV (shown in Vise TV under Einstellungen › Netzwerk). Usually Home Assistant finds it by itself.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      },
+      "confirm": {
+        "title": "{name}",
+        "description": "{name} was found on your network. Pair now? The TV will show a code."
+      },
+      "pair": {
+        "title": "Code from the TV",
+        "description": "Enter the four-digit code {name} is showing now (valid for 2 minutes).",
+        "data": {
+          "code": "Code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the TV. Is it running Vise TV 0.4 or later with Home Assistant allowed (Einstellungen › System)?",
+      "invalid_code": "Wrong code. After three failed attempts pairing is locked for 5 minutes.",
+      "expired": "The code had expired – the TV now shows a new one."
+    },
+    "abort": {
+      "already_configured": "This TV is already configured.",
+      "cannot_connect": "Cannot reach the TV.",
+      "locked": "Too many wrong codes – please wait 5 minutes.",
+      "reauth_successful": "Paired again."
+    }
+  },
+  "entity": {
+    "remote": {
+      "fernbedienung": {
+        "name": "Remote"
+      }
+    },
+    "select": {
+      "profil": {
+        "name": "Profile"
+      }
+    },
+    "switch": {
+      "bildschirm": {
+        "name": "Screen"
+      }
+    },
+    "update": {
+      "system": {
+        "name": "Vise TV"
+      }
+    },
+    "button": {
+      "neustart_oberflaeche": {
+        "name": "Restart interface"
+      },
+      "neustart_geraet": {
+        "name": "Restart device"
+      },
+      "update_pruefen": {
+        "name": "Check for updates"
+      }
+    },
+    "sensor": {
+      "temperatur": {
+        "name": "Temperature"
+      }
+    },
+    "binary_sensor": {
+      "signage": {
+        "name": "Signage active"
+      },
+      "verbunden": {
+        "name": "Connected"
+      }
+    }
+  },
+  "services": {
+    "taste": {
+      "name": "Press key",
+      "description": "Like pressing a remote key: ok, back, home, menu, up, down, left, right, play, pause, stop, rewind, forward, next, youtube, jellyfin, settings – or a button of the remote drawing (red, green, n1 …), which uses its binding on the TV.",
+      "fields": {
+        "taste": {
+          "name": "Key",
+          "description": "Key name"
+        }
+      }
+    },
+    "seite": {
+      "name": "Open page",
+      "description": "Open a page of the interface.",
+      "fields": {
+        "seite": {
+          "name": "Page",
+          "description": "home, jellyfin, youtube, files, apps, settings"
+        }
+      }
+    },
+    "hinweis": {
+      "name": "Show notice",
+      "description": "Short text over the picture, e.g. doorbell or washing machine.",
+      "fields": {
+        "text": {
+          "name": "Text",
+          "description": "What to show"
+        }
+      }
+    },
+    "claude_fragen": {
+      "name": "Ask Claude",
+      "description": "Ask a question; the answer appears on the TV.",
+      "fields": {
+        "frage": {
+          "name": "Question",
+          "description": "What Claude should answer"
+        }
+      }
+    },
+    "jellyfin_abspielen": {
+      "name": "Play from Jellyfin",
+      "description": "Search and play a movie or episode (resumes where you left off).",
+      "fields": {
+        "suche": {
+          "name": "Search",
+          "description": "Title"
+        },
+        "item_id": {
+          "name": "Item-ID",
+          "description": "Instead of search: Jellyfin ID"
+        },
+        "von_vorn": {
+          "name": "From start",
+          "description": "Do not resume"
+        }
+      }
+    },
+    "youtube_abspielen": {
+      "name": "Play from YouTube",
+      "description": "Search a video or play a URL.",
+      "fields": {
+        "suche": {
+          "name": "Search",
+          "description": "Search term"
+        },
+        "url": {
+          "name": "URL",
+          "description": "https://www.youtube.com/watch?v=…"
+        }
+      }
+    },
+    "weiterschauen": {
+      "name": "Continue watching",
+      "description": "Resume what was watched last."
+    }
+  }
+}

@@ -1,0 +1,95 @@
+# Vise TV für Home Assistant
+
+Steuert [Vise TV](https://visetv.smwforge.de) – das Streaming-Linux für den Raspberry Pi 4 – aus Home Assistant:
+Wiedergabe, Fernbedienung, Seiten, Lautstärke, Profil, Bildschirm (HDMI-CEC) und Updates. Dazu eine eigene
+Dashboard-Karte im Vise-TV-Look mit der Fernbedienung als Zeichnung.
+
+![Vise-TV-Karte in Home Assistant](docs/karte.png)
+
+**Voraussetzung:** Vise TV 0.4 oder neuer. Am Fernseher unter Einstellungen › System muss „Home Assistant“ an sein
+(Standard).
+
+## Installieren über HACS
+
+1. In Home Assistant **HACS** öffnen → oben rechts **⋮** → **Benutzerdefinierte Repositories**.
+2. Repository `https://github.com/SMWForge/visetv-homeassistant`, Typ **Integration**, hinzufügen.
+3. „Vise TV“ suchen, **Herunterladen**, danach Home Assistant **neu starten**.
+
+Oder direkt: [![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=SMWForge&repository=visetv-homeassistant&category=integration)
+
+Ohne HACS: den Ordner `custom_components/visetv` nach `config/custom_components/` kopieren und neu starten.
+
+## Einrichten
+
+Home Assistant findet den Fernseher im Netz von selbst (Zeroconf) und zeigt ihn unter
+**Einstellungen › Geräte & Dienste › Entdeckt**. Sonst: **Integration hinzufügen › Vise TV** und die Adresse des
+Fernsehers eingeben (Vise TV › Einstellungen › Netzwerk).
+
+Beim Koppeln zeigt der Fernseher groß einen **vierstelligen Code** (2 Minuten gültig) – den in Home Assistant
+eingeben. Danach hat dieser Home-Assistant-Server einen eigenen Schlüssel. Entfernen lässt er sich am Fernseher
+(Einstellungen › System › Home Assistant, Menü-Taste) oder indem man das Gerät in Home Assistant löscht.
+
+Die Verbindung läuft verschlüsselt (HTTPS/WebSocket, Port 8787); das Zertifikat des Fernsehers wird beim Koppeln
+festgehalten und danach jedes Mal geprüft.
+
+## Was es gibt
+
+| Entität | Was sie kann |
+|---|---|
+| Mediaplayer | was läuft, Abspielen/Pause/Stopp/nächste Folge, Lautstärke, Seite als Quelle, Ein/Aus per CEC |
+| Fernbedienung | `remote.send_command` mit jeder Taste |
+| Profil | aktives Profil umschalten |
+| Bildschirm | Fernseher per CEC an/aus, Wiedergabe bleibt |
+| Update | angebotene Version, Was ist neu, Installieren (A/B mit Rücksprung) |
+| Knöpfe | Oberfläche/Gerät neu starten, nach Updates suchen |
+| Temperatur, Verbunden, Signage aktiv | Diagnose |
+
+**Tasten** für `remote.send_command` und `visetv.taste`: `ok`, `back`, `home`, `menu`, `up`, `down`, `left`,
+`right`, `play`, `pause`, `playpause`, `stop`, `rewind`, `forward`, `next`, `youtube`, `jellyfin`, `files`,
+`apps`, `settings`, `voice` – oder eine Taste der Fernbedienungs-Zeichnung (`red`, `green`, `yellow`, `blue`,
+`n0`–`n9`, `power`, `volup` …). Dann gilt ihre Belegung aus Vise TV (Einstellungen › Fernbedienung).
+
+### Aktionen
+
+| Aktion | Felder |
+|---|---|
+| `visetv.taste` | `taste` |
+| `visetv.seite` | `seite`: home, jellyfin, youtube, files, apps, settings |
+| `visetv.hinweis` | `text` – kurz über dem Bild |
+| `visetv.claude_fragen` | `frage` – Antwort erscheint am Fernseher |
+| `visetv.jellyfin_abspielen` | `suche` oder `item_id`, `von_vorn` |
+| `visetv.youtube_abspielen` | `suche` oder `url` |
+| `visetv.weiterschauen` | – |
+
+`media_player.play_media` nimmt eine YouTube-Adresse, `jellyfin:<id>` oder `youtube:<suche>`.
+
+```yaml
+# Beispiel: Klingel unterbricht den Film
+- alias: Klingel auf dem Fernseher
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.tuerklingel
+      to: "on"
+  actions:
+    - action: media_player.media_pause
+      target: { entity_id: media_player.vise_tv_wohnzimmer }
+    - action: visetv.hinweis
+      target: { entity_id: media_player.vise_tv_wohnzimmer }
+      data: { text: "Es hat geklingelt" }
+```
+
+## Dashboard-Karte
+
+Die Karte wird mit der Integration geladen. Im Dashboard **Karte hinzufügen › Vise TV** oder per YAML:
+
+```yaml
+type: custom:visetv-card
+entity: media_player.vise_tv_wohnzimmer
+```
+
+Sie übernimmt die Farben vom Fernseher – auch ein Firmen-Thema. Ein Druck auf eine Taste der Zeichnung wirkt wie
+auf der echten Fernbedienung.
+
+## Schriften
+
+Chakra Petch und IBM Plex liegen unter der SIL Open Font License bei (`frontend/fonts`).
