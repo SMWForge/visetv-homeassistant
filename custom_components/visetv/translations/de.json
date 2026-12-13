@@ -149,7 +149,7 @@
         },
         "url": {
           "name": "Adresse",
-          "description": "https://www.youtube.com/watch?v=…"
+          "description": "YouTube-Adresse eines Videos"
         }
       }
     },
