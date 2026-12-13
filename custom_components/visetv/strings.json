@@ -23,9 +23,10 @@
       }
     },
     "error": {
-      "cannot_connect": "Cannot reach the TV. Is it running Vise TV 0.4 or later with Home Assistant allowed (Einstellungen › System)?",
+      "cannot_connect": "Cannot reach the TV. Is it running Vise TV 0.4.0 or later with Home Assistant allowed (Einstellungen › System), and on the same network? The address is shown on the TV under Einstellungen › Netzwerk.",
       "invalid_code": "Wrong code. After three failed attempts pairing is locked for 5 minutes.",
-      "expired": "The code had expired – the TV now shows a new one."
+      "expired": "The code had expired – the TV now shows a new one.",
+      "api_unreachable": "Vise TV found at {host}, but its Home Assistant interface does not answer. On the TV: Vise TV 0.4.0 or later (Einstellungen › System › Updates) and Einstellungen › System › Home Assistant switched on. Then submit again."
     },
     "abort": {
       "already_configured": "This TV is already configured.",

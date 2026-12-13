@@ -32,6 +32,18 @@ eingeben. Danach hat dieser Home-Assistant-Server einen eigenen Schlüssel. Entf
 Die Verbindung läuft verschlüsselt (HTTPS/WebSocket, Port 8787); das Zertifikat des Fernsehers wird beim Koppeln
 festgehalten und danach jedes Mal geprüft.
 
+### Wird nicht gefunden?
+
+Home Assistant sucht den Fernseher auf drei Wegen (Zeroconf, DHCP-Name `visetv`, UPnP). Erscheint er trotzdem nicht:
+
+1. **Version am Fernseher:** Einstellungen › System › Vise TV muss **0.4.0 oder neuer** zeigen (Updates: Einstellungen › System › Updates).
+2. **Schalter:** Einstellungen › System › Home Assistant muss an sein.
+3. **Gleiches Netz:** Home Assistant und Fernseher im selben Netz/VLAN. Läuft Home Assistant in Docker, braucht der
+   Container `network_mode: host`, sonst sieht er keine Geräte im Netz.
+4. **Von Hand:** Integration hinzufügen › Vise TV, Adresse `visetv.local` oder die IP aus Einstellungen › Netzwerk.
+
+Findet Home Assistant den Fernseher, aber die Schnittstelle antwortet nicht, steht das beim Bestätigen dabei.
+
 ## Was es gibt
 
 | Entität | Was sie kann |

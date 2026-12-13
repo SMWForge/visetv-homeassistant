@@ -3,12 +3,28 @@
   "name": "Vise TV",
   "codeowners": [],
   "config_flow": true,
-  "dependencies": ["http", "frontend"],
+  "dependencies": [
+    "http",
+    "frontend"
+  ],
+  "dhcp": [
+    {
+      "hostname": "visetv*"
+    }
+  ],
   "documentation": "https://github.com/SMWForge/visetv-homeassistant",
   "integration_type": "device",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/SMWForge/visetv-homeassistant/issues",
   "requirements": [],
-  "version": "0.1.1",
-  "zeroconf": ["_visetv._tcp.local."]
+  "ssdp": [
+    {
+      "manufacturer": "SMWForge",
+      "modelName": "Vise TV"
+    }
+  ],
+  "version": "0.5.1",
+  "zeroconf": [
+    "_visetv._tcp.local."
+  ]
 }

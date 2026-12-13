@@ -23,9 +23,10 @@
       }
     },
     "error": {
-      "cannot_connect": "Fernseher nicht erreichbar. Läuft Vise TV 0.4 oder neuer und ist Home Assistant dort erlaubt (Einstellungen › System)?",
+      "cannot_connect": "Fernseher nicht erreichbar. Läuft Vise TV 0.4.0 oder neuer, ist Home Assistant erlaubt (Einstellungen › System) und sind beide im selben Netz? Adresse steht am Fernseher unter Einstellungen › Netzwerk.",
       "invalid_code": "Falscher Code. Nach drei Fehlversuchen ist die Kopplung 5 Minuten gesperrt.",
-      "expired": "Der Code war abgelaufen – der Fernseher zeigt jetzt einen neuen."
+      "expired": "Der Code war abgelaufen – der Fernseher zeigt jetzt einen neuen.",
+      "api_unreachable": "Vise TV unter {host} gefunden, aber die Home-Assistant-Schnittstelle antwortet nicht. Am Fernseher: Vise TV 0.4.0 oder neuer (Einstellungen › System › Updates) und Einstellungen › System › Home Assistant an. Dann erneut „Absenden“."
     },
     "abort": {
       "already_configured": "Dieser Fernseher ist schon eingerichtet.",
