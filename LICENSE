@@ -1,0 +1,44 @@
+Vise TV für Home Assistant
+Copyright (c) 2026 SMW FORGE. Alle Rechte vorbehalten. / All rights reserved.
+
+DEUTSCH
+
+1. Diese Software (Quelltext, Dashboard-Karte, Grafiken, Symbole und Dokumentation, zusammen
+   „Software“) ist Eigentum von SMW FORGE. Alle Rechte, die hier nicht ausdrücklich eingeräumt
+   werden, bleiben vorbehalten.
+
+2. Erlaubt ist ausschließlich: die Software unverändert in einer eigenen Home-Assistant-Installation
+   zu installieren (über HACS oder durch Kopieren des Ordners custom_components/visetv) und sie dort
+   zu benutzen, um eigene Vise-TV-Geräte zu steuern. Die dabei technisch nötigen Kopien
+   (Herunterladen, Installieren, Sicherungen der eigenen Installation) sind erlaubt.
+
+3. Ohne vorherige schriftliche Zustimmung von SMW FORGE ist verboten:
+   a) die Software oder Teile davon zu verändern, zu bearbeiten, zu übersetzen oder
+      weiterzuentwickeln, auch nicht in Form abgeleiteter Werke;
+   b) die Software oder Teile davon zu kopieren, zu vervielfältigen, zu veröffentlichen, zu
+      verbreiten, weiterzugeben, zu verkaufen, zu vermieten oder unterzulizenzieren – über die
+      Nutzung nach Ziffer 2 hinaus;
+   c) Teile der Software in andere Software zu übernehmen.
+   Gesetzlich zwingend erlaubte Handlungen bleiben unberührt.
+
+4. Dass der Quelltext öffentlich einsehbar ist, räumt keine weiteren Rechte ein.
+
+5. Die Software wird ohne Gewähr bereitgestellt. Soweit gesetzlich zulässig, haftet SMW FORGE nicht
+   für Schäden aus ihrer Nutzung; die Haftung für Vorsatz, grobe Fahrlässigkeit und Verletzung von
+   Leben, Körper oder Gesundheit bleibt unberührt.
+
+6. Ausnahme: Die Schriften im Ordner custom_components/visetv/frontend/fonts (Chakra Petch,
+   IBM Plex) stehen unter der SIL Open Font License 1.1 (siehe die OFL-Dateien dort) und sind
+   nicht Eigentum von SMW FORGE.
+
+7. Es gilt deutsches Recht.
+
+ENGLISH (convenience translation; the German text prevails)
+
+This software is the property of SMW FORGE. You may only install it unmodified in your own Home
+Assistant instance (via HACS or by copying custom_components/visetv) and use it there to control
+your own Vise TV devices. Without prior written permission from SMW FORGE you may not modify,
+adapt, translate or further develop it, create derivative works, or copy, redistribute, publish,
+sell, rent or sublicense it beyond that use, nor incorporate any part of it into other software.
+The source being publicly visible grants no further rights. Provided "as is", without warranty.
+The fonts in custom_components/visetv/frontend/fonts are licensed under the SIL Open Font License 1.1.

@@ -93,3 +93,9 @@ auf der echten Fernbedienung.
 ## Schriften
 
 Chakra Petch und IBM Plex liegen unter der SIL Open Font License bei (`frontend/fonts`).
+
+## Lizenz
+
+© 2026 SMW FORGE, alle Rechte vorbehalten. Installieren und Benutzen in der eigenen Home-Assistant-Installation ist
+erlaubt; Verändern, Weiterentwickeln, Kopieren oder Weitergeben nicht. Einzelheiten in [LICENSE](LICENSE).
+Ausgenommen sind die Schriften (SIL Open Font License).
