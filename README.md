@@ -96,6 +96,34 @@ Nach dem Einrichten steht links in der Seitenleiste **Vise TV**: alle Fernseher 
 Anklicken, Wiedergabe, Lautstärke und Apps – ohne Dashboard einzurichten. Auch „Besuchen“ auf der Geräteseite
 öffnet sie. Jede Taste geht sofort an den Fernseher, wie auf der echten Fernbedienung.
 
+## Fernbedienung als Karte oder Kachel – in jedes Dashboard
+
+**Eigene Karte:** Dashboard bearbeiten › *Karte hinzufügen* › „Vise TV Fernbedienung“. Im Editor wählst du Fernseher, Größe und Farbe:
+
+| Größe | Inhalt |
+|---|---|
+| Kompakt (Standard) | Ein/Aus, Home, Menü, Info, Steuerkreuz, Lautstärke, Wiedergabe, Farbtasten |
+| Klein | nur Steuerkreuz mit Zurück, Home, Menü, Ein/Aus |
+| Ganz | die komplette Fernbedienung als Zeichnung |
+
+```yaml
+type: custom:visetv-remote-card
+entity: media_player.vise_tv_wohnzimmer
+layout: kompakt        # kompakt | steuerkreuz | voll
+farbe: ha              # ha (Thema von Home Assistant) | fernseher (Akzentfarbe vom Fernseher)
+```
+
+**Als Zusatz zur normalen Kachel:** Kachel-Karte des Fernsehers (Media-Player oder „… Remote“) bearbeiten › *Funktionen* › *Funktion hinzufügen* › „Vise TV Steuerkreuz“. Die Kachel bekommt dann eine Tastenreihe ◀ ▲ OK ▼ ▶ (bei breiter Kachel auch Zurück und Home).
+
+```yaml
+type: tile
+entity: media_player.vise_tv_wohnzimmer
+features:
+  - type: custom:visetv-remote-feature
+```
+
+Pfeile und Lautstärke wiederholen, solange man den Knopf gedrückt hält.
+
 ## Dashboard-Karte
 
 Die Karte wird mit der Integration geladen. Im Dashboard **Karte hinzufügen › Vise TV** oder per YAML:

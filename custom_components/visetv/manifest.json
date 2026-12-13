@@ -24,7 +24,7 @@
       "modelName": "Vise TV"
     }
   ],
-  "version": "0.6.0",
+  "version": "0.7.0",
   "zeroconf": [
     "_visetv._tcp.local."
   ]

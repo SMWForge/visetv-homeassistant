@@ -38,6 +38,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     version = await hass.async_add_executor_job(_version)
     await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, FRONTEND, cache_headers=False)])
     add_extra_js_url(hass, f"{CARD_URL}/visetv-card.js?v={version}")
+    add_extra_js_url(hass, f"{CARD_URL}/visetv-remote.js?v={version}")  # Fernbedienungs-Karte + Kachel-Steuerkreuz
     # Eigener Eintrag „Vise TV“ in der Seitenleiste: Fernbedienung zum Anklicken, ohne Dashboard einzurichten
     from homeassistant.components import panel_custom
 
