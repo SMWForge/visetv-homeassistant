@@ -4,7 +4,7 @@
 import { REMOTE_SVG } from "./remote-svg.js";
 
 const BASE = new URL(".", import.meta.url).href;
-const VERSION = "0.1.0";
+const VERSION = "0.6.0";
 const APPS = [["home", "Start"], ["jellyfin", "Jellyfin"], ["youtube", "YouTube"], ["files", "Dateien"], ["apps", "Apps"]];
 const DEFAULT_THEME = { bg: "#16181a", surface: "#1f2225", surface2: "#262b30", line: "#313941", text: "#e4e8ec",
   muted: "#9aa5b0", accent: "#f08a4b", onAccent: "#16181a" };
@@ -26,8 +26,10 @@ const CSS = `
 .card{--c:22px;background:var(--sf);color:var(--ink);font:15px/1.5 "IBM Plex Sans",sans-serif;padding:22px;position:relative;
   clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)));
   display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:22px}
+.card.big{grid-template-columns:minmax(0,1fr) 300px;gap:32px}
 .card.narrow{grid-template-columns:1fr}
 .card.narrow .rc{max-width:150px;margin:auto}
+.card.big.narrow .rc{max-width:260px}
 .bev{clip-path:polygon(0 0,calc(100% - var(--b,10px)) 0,100% var(--b,10px),100% 100%,var(--b,10px) 100%,0 calc(100% - var(--b,10px)))}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .dev{display:flex;align-items:center;gap:10px}
@@ -130,6 +132,7 @@ class VisetvCard extends HTMLElement {
         <div class="log" aria-live="polite"></div>
       </div><div class="rc">${REMOTE_SVG}</div><div class="na">Fernseher nicht erreichbar</div></div>`;
     const r = this._root;
+    if (this._cfg.big) r.querySelector(".card").classList.add("big");  // Seitenleiste „Vise TV“: große Fernbedienung
     r.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => { this._call("visetv", "taste", { taste: b.dataset.t }); this._log(b.textContent); }));
     r.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => { this._call("visetv", "seite", { seite: b.dataset.s }); this._log("Öffne " + b.textContent); }));
     r.querySelector(".pp").addEventListener("click", () => this._call("media_player", "media_play_pause"));
@@ -196,7 +199,10 @@ class VisetvCard extends HTMLElement {
   }
 }
 
-customElements.define("visetv-card", VisetvCard);
-window.customCards = window.customCards || [];
-window.customCards.push({ type: "visetv-card", name: "Vise TV", description: "Wiedergabe, Fernbedienung und Apps des Vise TV", preview: true });
+// Wird evtl. zweimal geladen (Dashboard und Seitenleiste „Vise TV“, verschiedene Adressen): nur einmal anmelden
+if (!customElements.get("visetv-card")) {
+  customElements.define("visetv-card", VisetvCard);
+  window.customCards = window.customCards || [];
+  window.customCards.push({ type: "visetv-card", name: "Vise TV", description: "Wiedergabe, Fernbedienung und Apps des Vise TV", preview: true });
+}
 console.info("%c VISE TV CARD %c " + VERSION, "background:#f08a4b;color:#16181a;font-weight:700", "color:#f08a4b");

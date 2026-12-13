@@ -90,6 +90,12 @@ Findet Home Assistant den Fernseher, aber die Schnittstelle antwortet nicht, ste
       data: { text: "Es hat geklingelt" }
 ```
 
+## Fernbedienung in der Seitenleiste
+
+Nach dem Einrichten steht links in der Seitenleiste **Vise TV**: alle Fernseher mit großer Fernbedienung zum
+Anklicken, Wiedergabe, Lautstärke und Apps – ohne Dashboard einzurichten. Auch „Besuchen“ auf der Geräteseite
+öffnet sie. Jede Taste geht sofort an den Fernseher, wie auf der echten Fernbedienung.
+
 ## Dashboard-Karte
 
 Die Karte wird mit der Integration geladen. Im Dashboard **Karte hinzufügen › Vise TV** oder per YAML:

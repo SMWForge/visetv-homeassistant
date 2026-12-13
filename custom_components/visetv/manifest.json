@@ -5,7 +5,8 @@
   "config_flow": true,
   "dependencies": [
     "http",
-    "frontend"
+    "frontend",
+    "panel_custom"
   ],
   "dhcp": [
     {
@@ -23,7 +24,7 @@
       "modelName": "Vise TV"
     }
   ],
-  "version": "0.5.1",
+  "version": "0.6.0",
   "zeroconf": [
     "_visetv._tcp.local."
   ]

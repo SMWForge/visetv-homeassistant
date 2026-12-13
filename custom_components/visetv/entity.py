@@ -22,7 +22,7 @@ class VisetvEntity(Entity):
             manufacturer=MANUFACTURER,
             model=hub.info.get("model", "Raspberry Pi 4"),
             sw_version=(hub.state or {}).get("version") or hub.info.get("version"),
-            configuration_url="https://visetv.smwforge.de",
+            configuration_url="homeassistant://visetv",  # „Besuchen“ öffnet die Fernbedienung
         )
 
     @property
